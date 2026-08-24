@@ -143,28 +143,28 @@ submitted values are never echoed back.
 
 ## Deploying to Vercel
 
-The repository includes a serverless adapter (`api/index.py`) and a
-`vercel.json`, so the same codebase deploys to Vercel unchanged.
+The repository is configured for Vercel's native FastAPI support
+(`pyproject.toml` points Vercel at `backend.main:app`). The `frontend/`
+static files are promoted to Vercel's CDN automatically at build time via
+the `StaticFiles` mount, and only the API runs as a serverless function.
 
 **Option A - Git integration (recommended):**
 
 1. Push this repository to GitHub (see below).
 2. Go to <https://vercel.com/new> and import the repository.
-3. Framework preset: "Other". No build command or env vars are needed.
+3. Vercel auto-detects the FastAPI app - no build command or env vars needed.
 4. Deploy.
 
-**Option B - Vercel CLI:**
+**Option B - Vercel CLI (version 48.1.8 or newer):**
 
 ```powershell
 npm install -g vercel
 vercel login
-vercel --prod
+vercel deploy --prod
 ```
 
 Deployment notes:
 
-- Every request is handled by a single serverless function that serves both
-  the API and the static frontend; no configuration is required.
 - Serverless functions have cold starts (the first request may take a few
   seconds).
 - **Security trade-off:** once deployed publicly, passwords travel over TLS
