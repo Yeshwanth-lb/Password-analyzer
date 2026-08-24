@@ -143,10 +143,11 @@ submitted values are never echoed back.
 
 ## Deploying to Vercel
 
-The repository is configured for Vercel's native FastAPI support
-(`pyproject.toml` points Vercel at `backend.main:app`). The `frontend/`
-static files are promoted to Vercel's CDN automatically at build time via
-the `StaticFiles` mount, and only the API runs as a serverless function.
+The repository is configured for Vercel's native FastAPI support: the root
+`main.py` re-exports the app (`backend.main:app`) at a filename Vercel
+auto-detects. The `frontend/` static files are promoted to Vercel's CDN
+automatically at build time via the `StaticFiles` mount, and only the API
+runs as a serverless function.
 
 **Option A - Git integration (recommended):**
 
