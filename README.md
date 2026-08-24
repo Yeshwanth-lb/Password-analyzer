@@ -141,6 +141,38 @@ Response (200):
 Validation failures return `422` with field locations and messages only -
 submitted values are never echoed back.
 
+## Deploying to Vercel
+
+The repository includes a serverless adapter (`api/index.py`) and a
+`vercel.json`, so the same codebase deploys to Vercel unchanged.
+
+**Option A - Git integration (recommended):**
+
+1. Push this repository to GitHub (see below).
+2. Go to <https://vercel.com/new> and import the repository.
+3. Framework preset: "Other". No build command or env vars are needed.
+4. Deploy.
+
+**Option B - Vercel CLI:**
+
+```powershell
+npm install -g vercel
+vercel login
+vercel --prod
+```
+
+Deployment notes:
+
+- Every request is handled by a single serverless function that serves both
+  the API and the static frontend; no configuration is required.
+- Serverless functions have cold starts (the first request may take a few
+  seconds).
+- **Security trade-off:** once deployed publicly, passwords travel over TLS
+  to Vercel's infrastructure and anyone with the URL can use your instance.
+  The application itself still never logs or persists anything, but for real
+  password checking prefer running it locally (`localhost` traffic never
+  leaves your machine).
+
 ## How to Run Tests
 
 ```powershell
